@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatlı Durağı · QR Menü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:           #050505;
+            --accent:       #c8a962;
+            --accent-light: #e0c780;
+            --text:         #f5f5f0;
+            --text-muted:   rgba(245,245,240,0.45);
+            --border:       rgba(255,255,255,0.07);
+            --border-accent:rgba(200,169,98,0.22);
+            --glow:         rgba(200,169,98,0.20);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        /* Ambient background glow */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% -10%, rgba(200,169,98,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 80% 90%, rgba(200,169,98,0.05) 0%, transparent 50%);
+            z-index: 0; pointer-events: none;
+        }
+
+        /* Rotating ambient ring */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent 0%, rgba(200,169,98,0.015) 25%, transparent 50%);
+            animation: ambient-spin 40s linear infinite;
+            z-index: 0; pointer-events: none;
+        }
+
+        @keyframes ambient-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* ─ Container ─ */
+        .container {
+            position: relative; z-index: 1;
+            text-align: center;
+            max-width: 440px; width: 100%;
+            animation: fade-up 0.9s cubic-bezier(0.16,1,0.3,1) both;
+        }
+
+        @keyframes fade-up {
+            from { opacity:0; transform:translateY(32px); filter:blur(8px); }
+            to   { opacity:1; transform:translateY(0);    filter:blur(0);   }
+        }
+
+        /* ─ Brand ─ */
+        .brand-icon {
+            font-size: 52px;
+            margin-bottom: 14px;
+            animation: icon-pulse 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px var(--glow));
+            display: block;
+        }
+
+        @keyframes icon-pulse {
+            0%,100% { transform:scale(1);    filter:drop-shadow(0 0 15px var(--glow)); }
+            50%      { transform:scale(1.06); filter:drop-shadow(0 0 28px rgba(200,169,98,0.42)); }
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px; font-weight: 700;
+            background: linear-gradient(135deg, #c8a962, #f0dda0, #c8a962);
+            background-size: 200% 100%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 4px;
+        }
+
+        .brand-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px; font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .brand-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 14px;
+            background: rgba(200,169,98,0.07);
+            border: 1px solid var(--border-accent);
+            border-radius: 100px;
+            font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 32px;
+        }
+
+        .tag-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 6px var(--glow);
+            animation: dot-blink 2s ease-in-out infinite;
+        }
+
+        @keyframes dot-blink {
+            0%,100% { opacity:1; }
+            50%      { opacity:0.4; }
+        }
+
+        @keyframes shimmer {
+            0%,100% { background-position:100% 50%; }
+            50%      { background-position:0% 50%; }
+        }
+
+        /* ─ Scan label ─ */
+        .scan-label {
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--text-muted); margin-bottom: 18px;
+        }
+
+        /* ─ QR Wrapper ─ */
+        .qr-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 22px;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            margin-bottom: 28px;
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        /* Animated gradient border */
+        .qr-wrapper::before {
+            content: '';
+            position: absolute; inset: -1px; border-radius: 26px; padding: 1px;
+            background: linear-gradient(135deg,
+                rgba(200,169,98,0.55), transparent 40%,
+                transparent 60%, rgba(200,169,98,0.35));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: border-spin 6s linear infinite;
+        }
+
+        @keyframes border-spin {
+            0%   { background: linear-gradient(0deg,   rgba(200,169,98,0.55), transparent 45%, rgba(200,169,98,0.30)); }
+            25%  { background: linear-gradient(90deg,  rgba(200,169,98,0.55), transparent 45%, rgba(200,169,98,0.30)); }
+            50%  { background: linear-gradient(180deg, rgba(200,169,98,0.55), transparent 45%, rgba(200,169,98,0.30)); }
+            75%  { background: linear-gradient(270deg, rgba(200,169,98,0.55), transparent 45%, rgba(200,169,98,0.30)); }
+            100% { background: linear-gradient(360deg, rgba(200,169,98,0.55), transparent 45%, rgba(200,169,98,0.30)); }
+        }
+
+        /* Corner decorations */
+        .qr-corner {
+            position: absolute; width: 14px; height: 14px;
+            border-color: var(--accent); border-style: solid;
+            opacity: 0.7;
+        }
+        .qr-corner-tl { top:8px;  left:8px;  border-width:2px 0 0 2px; border-radius:4px 0 0 0; }
+        .qr-corner-tr { top:8px;  right:8px; border-width:2px 2px 0 0; border-radius:0 4px 0 0; }
+        .qr-corner-bl { bottom:8px; left:8px;  border-width:0 0 2px 2px; border-radius:0 0 0 4px; }
+        .qr-corner-br { bottom:8px; right:8px; border-width:0 2px 2px 0; border-radius:0 0 4px 0; }
+
+        .qr-inner {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            position: relative; z-index: 1;
+        }
+
+        #qrcode { display:flex; align-items:center; justify-content:center; }
+        #qrcode canvas { border-radius: 8px; display:block; }
+
+        /* ─ URL ─ */
+        .url-text {
+            font-size: 10px;
+            color: rgba(255,255,255,0.22);
+            word-break: break-all;
+            margin-bottom: 24px;
+            padding: 0 20px;
+        }
+
+        /* ─ Info badges ─ */
+        .info-row {
+            display: flex; justify-content: center;
+            gap: 10px; flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .info-badge {
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px; color: rgba(255,255,255,0.55);
+            transition: all 0.3s ease;
+        }
+
+        .info-badge:hover {
+            background: rgba(200,169,98,0.07);
+            border-color: var(--border-accent);
+            color: var(--accent);
+        }
+
+        /* ─ Discount badge ─ */
+        .discount-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(200,169,98,0.15), rgba(200,169,98,0.05));
+            border: 1px solid var(--border-accent);
+            border-radius: 100px;
+            font-size: 12px; font-weight: 600; color: var(--accent-light);
+            margin-bottom: 24px;
+        }
+
+        /* ─ Buttons ─ */
+        .btn-row { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 30px;
+            background: linear-gradient(135deg, #c8a962, #e0c780);
+            color: #0a0a0a;
+            font-size: 14px; font-weight: 700;
+            border-radius: 100px; cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            border: none;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 30px rgba(200,169,98,0.32);
+        }
+
+        .menu-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px; font-weight: 600;
+            border-radius: 100px; cursor: pointer;
+            text-decoration: none;
+            transition: all 0.35s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(200,169,98,0.07);
+            border-color: var(--border-accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ─ Print styles ─ */
+        @media print {
+            body { background:#fff; overflow:visible; }
+            body::before, body::after { display:none; }
+            .print-btn, .menu-btn, .btn-row, .brand-tag { display:none !important; }
+            .brand-title { -webkit-text-fill-color:#1a1206 !important; color:#1a1206 !important; }
+            .brand-subtitle, .url-text, .info-badge, .scan-label { color:#555 !important; }
+            .qr-wrapper { border:1px solid #ddd; background:#fff; animation:none; box-shadow:none; }
+            .qr-wrapper::before { display:none; }
+            .qr-corner { display:none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <span class="brand-icon">🍮</span>
+
+        <h1 class="brand-title">Tatlı Durağı</h1>
+        <p class="brand-subtitle">Elazığ · Pastane &amp; Fırın</p>
+
+        <div class="brand-tag">
+            <span class="tag-dot"></span>
+            Dijital Menü · QR Kod
+        </div>
+
+        <p class="scan-label">Menü için QR Kodu Tarayın</p>
+
+        <div class="qr-wrapper">
+            <span class="qr-corner qr-corner-tl"></span>
+            <span class="qr-corner qr-corner-tr"></span>
+            <span class="qr-corner qr-corner-bl"></span>
+            <span class="qr-corner qr-corner-br"></span>
+            <div class="qr-inner">
+                <div id="qrcode"></div>
+            </div>
+        </div>
+
+        <p class="url-text" id="menuUrl"></p>
+
+        <div class="discount-badge">
+            🏷️ &nbsp;Yemeksepeti'nde <strong>&nbsp;%20 İndirim&nbsp;</strong> · Tüm Ürünlerde
+        </div>
+
+        <div class="info-row">
+            <div class="info-badge">📍 Elazığ Merkez</div>
+            <div class="info-badge">🚀 Express Teslimat</div>
+            <div class="info-badge">🎂 Özel Sipariş</div>
+        </div>
+
+        <div class="btn-row">
+            <button class="print-btn" onclick="window.print()">
+                🖨️ &nbsp;Yazdır
+            </button>
+            <a href="index.html" class="menu-btn">
+                📋 &nbsp;Menüyü Gör
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        const menuUrl = window.location.href.replace('qr.html', 'index.html');
+        document.getElementById('menuUrl').textContent = menuUrl;
+
+        new QRCode(document.getElementById('qrcode'), {
+            text: menuUrl,
+            width:  230,
+            height: 230,
+            colorDark:  '#0a0a0a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
+</body>
+</html>

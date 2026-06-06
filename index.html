@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tatlı Durağı | Dijital Menü · Elazığ</title>
+    <meta name="description" content="Tatlı Durağı Elazığ — Baklava, tatlı, yaş pasta ve daha fazlası. QR Kod ile dijital menümüze göz atın.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════
+         PRELOADER — Morphing shimmer loader
+    ═══════════════════════════════════════════ -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-icon">🍮</div>
+            <div class="preloader-text">Tatlı Durağı</div>
+            <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         PRODUCT DETAIL MODAL
+    ═══════════════════════════════════════════ -->
+    <div id="productModal" class="product-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose" aria-label="Kapat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="modal-img-wrapper">
+                <img id="modalImg" src="" alt="" class="modal-img">
+            </div>
+            <div class="modal-body">
+                <div class="modal-badge-row">
+                    <span id="modalBadge" class="modal-badge" style="display:none"></span>
+                    <span id="modalTag" class="modal-tag" style="display:none"></span>
+                </div>
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-price-row">
+                    <span id="modalPrice" class="modal-price"></span>
+                    <span id="modalPriceOld" class="modal-price-old"></span>
+                </div>
+                <a href="https://www.yemeksepeti.com/restaurant/t4dx/tatli-duragi-t4dx"
+                   target="_blank" rel="noopener" class="modal-order-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span>Sipariş Ver</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         AMBIENT PARTICLES
+    ═══════════════════════════════════════════ -->
+    <div id="particles" class="particles-container"></div>
+
+    <!-- ═══════════════════════════════════════════
+         SCROLL PROGRESS
+    ═══════════════════════════════════════════ -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- ═══════════════════════════════════════════
+         FLOATING GLASS NAVBAR
+    ═══════════════════════════════════════════ -->
+    <nav class="glass-nav" aria-label="Ana Navigasyon">
+        <div class="nav-brand">
+            <div class="nav-logo-ring">
+                <span class="nav-logo-emoji">🍮</span>
+            </div>
+            <span class="nav-title">Tatlı Durağı</span>
+        </div>
+        <div class="nav-actions">
+            <a href="https://www.yemeksepeti.com/restaurant/t4dx/tatli-duragi-t4dx"
+               target="_blank" rel="noopener" class="nav-btn nav-order-btn" aria-label="Online Sipariş">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                <span>Sipariş Ver</span>
+            </a>
+            <button id="themeToggle" class="nav-btn nav-icon-btn" aria-label="Tema Değiştir">
+                <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         HERO — Cinematic header
+    ═══════════════════════════════════════════ -->
+    <header id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="images/karekod3/001_1-herobannerpng-Hero-Ana-Banner-Görseli-Prompt-A-l (1).jpg" alt="Tatlı Durağı" class="hero-bg-img" onerror="this.style.display='none'">
+            <div class="hero-overlay"></div>
+        </div>
+
+        <!-- Floating orbs -->
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">
+                <span class="badge-dot"></span>
+                Elazığ · Pastane &amp; Fırın
+            </div>
+            <h1 class="hero-title animate-on-scroll">
+                <span class="hero-title-line">Tatlı</span>
+                <span class="hero-title-accent">Durağı</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll">Baklava • Tatlı • Yaş Pasta • İçecek</p>
+
+            <div class="hero-stats animate-on-scroll">
+                <div class="hero-stat">
+                    <span class="stat-num">%20</span>
+                    <span class="stat-label">İndirim</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num">16+</span>
+                    <span class="stat-label">Baklava Çeşidi</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num">Express</span>
+                    <span class="stat-label">Teslimat</span>
+                </div>
+            </div>
+
+            <div class="hero-info animate-on-scroll">
+                <div class="hero-info-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Elazığ Merkez</span>
+                </div>
+                <div class="hero-info-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Her Gün Açık</span>
+                </div>
+                <div class="hero-info-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    <span>Ücretsiz Teslimat</span>
+                </div>
+            </div>
+
+            <a href="#menu" class="hero-cta animate-on-scroll">
+                <span>Menüyü Keşfet</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         MENU SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="menu" class="menu-section">
+        <div class="section-header animate-on-scroll">
+            <span class="section-label">Menümüz</span>
+            <h2 class="section-title">Lezzetlerimizi Keşfedin</h2>
+            <p class="section-desc">Elazığ'ın en sevilen tatlı ve baklava çeşitleri</p>
+        </div>
+
+        <!-- Category Navigation -->
+        <div class="category-nav" id="categoryNav" role="tablist">
+            <button class="category-tab active" data-category="tatlilar" role="tab" aria-selected="true">
+                <span class="tab-icon">🍮</span><span>Tatlılar</span>
+            </button>
+            <button class="category-tab" data-category="kiloluk" role="tab" aria-selected="false">
+                <span class="tab-icon">🥮</span><span>Kiloluk</span>
+            </button>
+            <button class="category-tab" data-category="pastalar" role="tab" aria-selected="false">
+                <span class="tab-icon">🎂</span><span>Yaş Pasta</span>
+            </button>
+            <button class="category-tab" data-category="icecekler" role="tab" aria-selected="false">
+                <span class="tab-icon">🥤</span><span>İçecekler</span>
+            </button>
+        </div>
+
+        <div class="menu-container">
+
+            <!-- ══════════════ TATLILAR ══════════════ -->
+            <div class="menu-category active" id="cat-tatlilar" role="tabpanel">
+                <div class="category-hero animate-on-scroll">
+                    <div class="category-hero-img-wrapper">
+                        <img src="images/karekod3/002_2-browniepng-Tatlılar-Kategorisi-Hero-Görseli-Prom (1).jpg" alt="Tatlılar"
+                             class="category-hero-img"
+                             onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1008,#2d1a0a)'">
+                    </div>
+                    <div class="category-hero-content">
+                        <h3 class="category-hero-title">Tatlılar</h3>
+                        <p class="category-hero-desc">Fıstıklı muhallebiden çikolatalı profiterole, her damağa hitap eden özel tatlılarımız.</p>
+                    </div>
+                </div>
+                <div class="menu-grid">
+
+                    <div class="menu-card animate-on-scroll" data-delay="0"
+                         data-name="Çilekli Mag" data-desc="Tek kişilik. Taze çileklerle hazırlanan özel mag tatlısı." data-price="₺156" data-price-old="₺195" data-badge="En Çok Satan" data-tag="%20 İndirim">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/006_6-Çilekli-Mag-Kartı-zaten-mevcut-jpg-dosyası-var-0 (1).jpg"
+                                 alt="Çilekli Mag" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍓</div>'">
+                        </div>
+                        <div class="card-badge bestseller">En Çok Satan</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çilekli Mag</h4>
+                            <p class="card-desc">Tek kişilik. Taze çileklerle hazırlanan özel mag tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺156</span>
+                                    <span class="card-price-old">₺195</span>
+                                </div>
+                                <span class="card-tag">%20 İndirim</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="50"
+                         data-name="Karamelli Trileçe" data-desc="Dilim olarak servis edilir. Karamel soslu geleneksel trileçe." data-price="₺120" data-price-old="₺150" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/007_7-Karamelli-Trileçe-Kartı-01515-Klasik-Çikolatalı- (1).jpg"
+                                 alt="Karamelli Trileçe" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍮</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Karamelli Trileçe</h4>
+                            <p class="card-desc">Dilim olarak servis edilir. Karamel soslu geleneksel trileçe.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺120</span>
+                                    <span class="card-price-old">₺150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="100"
+                         data-name="Islak Kek" data-desc="Dilim olarak servis edilir. Yoğun çikolata soslu nemli kek." data-price="₺132" data-price-old="₺165" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/008_8-Islak-Kek-Kartı-02626-Meyveli-Brownie-Prompt-A-m (1).jpg"
+                                 alt="Islak Kek" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Islak Kek</h4>
+                            <p class="card-desc">Dilim olarak servis edilir. Yoğun çikolata soslu nemli kek.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺132</span>
+                                    <span class="card-price-old">₺165</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="150"
+                         data-name="Kıbrıs Tatlısı" data-desc="Dilim olarak servis edilir. Geleneksel Kıbrıs usulü tatlı." data-price="₺156" data-price-old="₺195" data-badge="Özel" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/009_9-Kıbrıs-Tatlısı-Kartı-02222-Saguaro-Prompt-A-laye (1).jpg"
+                                 alt="Kıbrıs Tatlısı" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-badge new">Özel</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Kıbrıs Tatlısı</h4>
+                            <p class="card-desc">Dilim olarak servis edilir. Geleneksel Kıbrıs usulü tatlı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺156</span>
+                                    <span class="card-price-old">₺195</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="200"
+                         data-name="Çikolatalı Profiterol" data-desc="Tek kişilik. Bol çikolata soslu krema dolgulu profiterol." data-price="₺152" data-price-old="₺190" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/010_10-Çikolatalı-Profiterol-Kartı-02727-Krep-Sarma-Pr (1).jpg"
+                                 alt="Çikolatalı Profiterol" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍫</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Profiterol</h4>
+                            <p class="card-desc">Tek kişilik. Bol çikolata soslu krema dolgulu profiterol.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺152</span>
+                                    <span class="card-price-old">₺190</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="250"
+                         data-name="Büyük Ekler" data-desc="Adet olarak servis edilir. Kremalı çikolatalı büyük ekler." data-price="₺36" data-price-old="₺45" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/011_11-Büyük-Ekler-Kartı-02323-San-Pedro-Prompt-A-larg (1).jpg"
+                                 alt="Büyük Ekler" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥐</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Büyük Ekler</h4>
+                            <p class="card-desc">Adet olarak servis edilir. Kremalı çikolatalı büyük ekler.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺36</span>
+                                    <span class="card-price-old">₺45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="300"
+                         data-name="Küçük Ekler" data-desc="Adet olarak servis edilir. Kremalı çikolatalı küçük ekler." data-price="₺24" data-price-old="₺30" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/012_12-Küçük-Ekler-Kartı-02424-Kaktüs-Sarma-Prompt-A-p (1).jpg"
+                                 alt="Küçük Ekler" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥐</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Küçük Ekler</h4>
+                            <p class="card-desc">Adet olarak servis edilir. Kremalı çikolatalı küçük ekler.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺24</span>
+                                    <span class="card-price-old">₺30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="350"
+                         data-name="Fıstıklı Muhallebi" data-desc="Tek kişilik. Antep fıstığı ile servis edilen geleneksel muhallebi." data-price="₺168" data-price-old="₺210" data-badge="Favorimiz" data-tag="Premium">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/013_13-Fıstıklı-Muhallebi-Kartı-02020-Klasik-Çilekli-M (1).jpg"
+                                 alt="Fıstıklı Muhallebi" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍮</div>'">
+                        </div>
+                        <div class="card-badge bestseller">Favorimiz</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fıstıklı Muhallebi</h4>
+                            <p class="card-desc">Tek kişilik. Antep fıstığı ile servis edilen geleneksel muhallebi.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺168</span>
+                                    <span class="card-price-old">₺210</span>
+                                </div>
+                                <span class="card-tag premium">Premium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="400"
+                         data-name="Supangle" data-desc="Tek kişilik. Yoğun çikolatalı kremalı supangle." data-price="₺152" data-price-old="₺190" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/014_14-Supangle-Kartı-01616-Klasik-Karışık-Mag-Prompt- (1).jpg"
+                                 alt="Supangle" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍫</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Supangle</h4>
+                            <p class="card-desc">Tek kişilik. Yoğun çikolatalı kremalı supangle.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺152</span>
+                                    <span class="card-price-old">₺190</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="450"
+                         data-name="Halka Tatlısı" data-desc="Adet olarak servis edilir. Şerbetli geleneksel halka tatlısı." data-price="₺24" data-price-old="₺30" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/halka_tatlisi.png"
+                                 alt="Halka Tatlısı" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍩</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Halka Tatlısı</h4>
+                            <p class="card-desc">Adet olarak servis edilir. Şerbetli geleneksel halka tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺24</span>
+                                    <span class="card-price-old">₺30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="500"
+                         data-name="Çikolatalı Yaş Pasta" data-desc="Tek kişilik. Özel çikolatalı kremalı dilim yaş pasta." data-price="₺156" data-price-old="₺195" data-badge="" data-tag="">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/016_16-Çikolatalı-Yaş-Pasta-Kartı-Tatlılar-sekmesi-019 (1).jpg"
+                                 alt="Çikolatalı Yaş Pasta" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Yaş Pasta</h4>
+                            <p class="card-desc">Tek kişilik. Özel çikolatalı kremalı dilim yaş pasta.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺156</span>
+                                    <span class="card-price-old">₺195</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════ KİLOLUK TATLILAR ══════════════ -->
+            <div class="menu-category" id="cat-kiloluk" role="tabpanel">
+                <div class="category-hero animate-on-scroll">
+                    <div class="category-hero-img-wrapper">
+                        <img src="images/karekod3/003_3-wafflepng-Kiloluk-Tatlılar-Kategorisi-Hero-Görse (1).jpg" alt="Kiloluk Tatlılar"
+                             class="category-hero-img"
+                             onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0f08,#2d1a0a)'">
+                    </div>
+                    <div class="category-hero-content">
+                        <h3 class="category-hero-title">Kiloluk Tatlılar</h3>
+                        <p class="category-hero-desc">500 gr ve 1 kg seçenekleriyle fıstıklı baklava, cevizli kadayıf, tulumba ve daha fazlası.</p>
+                    </div>
+                </div>
+                <div class="menu-grid">
+
+                    <!-- 500 GR -->
+                    <div class="menu-divider animate-on-scroll"><span>500 Gram</span></div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="0"
+                         data-name="Karışık Kuru Pasta" data-desc="500 gr. Tatlı kuru pasta, tuzlu kuru pasta karışımı." data-price="₺156" data-price-old="₺195" data-badge="Çok Satan" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/017_17-Karışık-Kuru-Pasta-Kiloluk-emoji-placeholder-Pr (1).jpg"
+                                 alt="Karışık Kuru Pasta" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥐</div>'">
+                        </div>
+                        <div class="card-badge bestseller">Çok Satan</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Karışık Kuru Pasta</h4>
+                            <p class="card-desc">500 gr. Tatlı kuru pasta, tuzlu kuru pasta karışımı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺156</span>
+                                    <span class="card-price-old">₺195</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="50"
+                         data-name="Fıstıklı Baklava" data-desc="500 gr. Antep fıstığıyla hazırlanan geleneksel baklava." data-price="₺560" data-price-old="₺700" data-badge="Premium" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/018_18-Fıstıklı-Baklava-Kiloluk-emoji-placeholder-Prom (1).jpg"
+                                 alt="Fıstıklı Baklava" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-badge new">Premium</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fıstıklı Baklava</h4>
+                            <p class="card-desc">500 gr. Antep fıstığıyla hazırlanan geleneksel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺560</span>
+                                    <span class="card-price-old">₺700</span>
+                                </div>
+                                <span class="card-tag premium">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="100"
+                         data-name="Cevizli Kadayıf" data-desc="500 gr. İç cevizli şerbetli kadayıf tatlısı." data-price="₺320" data-price-old="₺400" data-badge="" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/cevizli_kadayif.png"
+                                 alt="Cevizli Kadayıf" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍡</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Kadayıf</h4>
+                            <p class="card-desc">500 gr. İç cevizli şerbetli kadayıf tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺320</span>
+                                    <span class="card-price-old">₺400</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="150"
+                         data-name="Tulumba Tatlısı" data-desc="500 gr. Şerbetli geleneksel Türk tulumba tatlısı." data-price="₺132" data-price-old="₺165" data-badge="" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/tulumba_tatlisi.png"
+                                 alt="Tulumba Tatlısı" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍩</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Tulumba Tatlısı</h4>
+                            <p class="card-desc">500 gr. Şerbetli geleneksel Türk tulumba tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺132</span>
+                                    <span class="card-price-old">₺165</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="200"
+                         data-name="Cevizli Midye Baklava" data-desc="500 gr. Midye şeklinde cevizli özel baklava." data-price="₺320" data-price-old="₺400" data-badge="" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/cevizli_midye.png"
+                                 alt="Cevizli Midye Baklava" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥮</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Midye Baklava</h4>
+                            <p class="card-desc">500 gr. Midye şeklinde cevizli özel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺320</span>
+                                    <span class="card-price-old">₺400</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="250"
+                         data-name="Cevizli Baklava" data-desc="500 gr. Geleneksel cevizli şerbetli baklava." data-price="₺320" data-price-old="₺400" data-badge="" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/022_22-Cevizli-Baklava-Kiloluk-emoji-placeholder-Promp (1).jpg"
+                                 alt="Cevizli Baklava" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Baklava</h4>
+                            <p class="card-desc">500 gr. Geleneksel cevizli şerbetli baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺320</span>
+                                    <span class="card-price-old">₺400</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="300"
+                         data-name="Cevizli Soğuk Baklava" data-desc="500 gr. Soğuk servis edilen cevizli özel baklava." data-price="₺336" data-price-old="₺420" data-badge="" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/soguk_baklava.png"
+                                 alt="Cevizli Soğuk Baklava" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>❄️</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Soğuk Baklava</h4>
+                            <p class="card-desc">500 gr. Soğuk servis edilen cevizli özel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺336</span>
+                                    <span class="card-price-old">₺420</span>
+                                </div>
+                                <span class="card-tag">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="350"
+                         data-name="Fıstıklı Özel Kesim Baklava" data-desc="500 gr. Özel kesim fıstıklı premium baklava." data-price="₺560" data-price-old="₺700" data-badge="Özel Kesim" data-tag="500 gr">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/024_24-Fıstıklı-Özel-Kesim-Baklava-Kiloluk-emoji-place (1).jpg"
+                                 alt="Fıstıklı Özel Kesim Baklava" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-badge new">Özel Kesim</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fıstıklı Özel Kesim Baklava</h4>
+                            <p class="card-desc">500 gr. Özel kesim fıstıklı premium baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺560</span>
+                                    <span class="card-price-old">₺700</span>
+                                </div>
+                                <span class="card-tag premium">500 gr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1 KG -->
+                    <div class="menu-divider animate-on-scroll"><span>1 Kilogram</span></div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="0"
+                         data-name="Karışık Kuru Pasta" data-desc="1 kg. Tatlı kuru pasta, tuzlu kuru pasta karışımı." data-price="₺280" data-price-old="₺350" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/017_17-Karışık-Kuru-Pasta-Kiloluk-emoji-placeholder-Pr.jpg"
+                                 alt="Karışık Kuru Pasta 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥐</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Karışık Kuru Pasta</h4>
+                            <p class="card-desc">1 kg. Tatlı kuru pasta, tuzlu kuru pasta karışımı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺280</span>
+                                    <span class="card-price-old">₺350</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="50"
+                         data-name="Fıstıklı Baklava" data-desc="1 kg. Antep fıstığıyla hazırlanan geleneksel baklava." data-price="₺1.040" data-price-old="₺1.300" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/018_18-Fıstıklı-Baklava-Kiloluk-emoji-placeholder-Prom.jpg"
+                                 alt="Fıstıklı Baklava 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fıstıklı Baklava</h4>
+                            <p class="card-desc">1 kg. Antep fıstığıyla hazırlanan geleneksel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺1.040</span>
+                                    <span class="card-price-old">₺1.300</span>
+                                </div>
+                                <span class="card-tag premium">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="100"
+                         data-name="Fıstıklı Özel Kesim Baklava" data-desc="1 kg. Özel kesim fıstıklı premium baklava." data-price="₺1.080" data-price-old="₺1.350" data-badge="Özel Kesim" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/024_24-Fıstıklı-Özel-Kesim-Baklava-Kiloluk-emoji-place.jpg"
+                                 alt="Fıstıklı Özel Kesim Baklava 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-badge new">Özel Kesim</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fıstıklı Özel Kesim Baklava</h4>
+                            <p class="card-desc">1 kg. Özel kesim fıstıklı premium baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺1.080</span>
+                                    <span class="card-price-old">₺1.350</span>
+                                </div>
+                                <span class="card-tag premium">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="150"
+                         data-name="Cevizli Baklava" data-desc="1 kg. Geleneksel cevizli şerbetli baklava." data-price="₺480" data-price-old="₺600" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/022_22-Cevizli-Baklava-Kiloluk-emoji-placeholder-Promp.jpg"
+                                 alt="Cevizli Baklava 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍯</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Baklava</h4>
+                            <p class="card-desc">1 kg. Geleneksel cevizli şerbetli baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺480</span>
+                                    <span class="card-price-old">₺600</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="200"
+                         data-name="Cevizli Kadayıf" data-desc="1 kg. İç cevizli şerbetli kadayıf tatlısı." data-price="₺544" data-price-old="₺680" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/cevizli_kadayif.png"
+                                 alt="Cevizli Kadayıf 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍡</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Kadayıf</h4>
+                            <p class="card-desc">1 kg. İç cevizli şerbetli kadayıf tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺544</span>
+                                    <span class="card-price-old">₺680</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="250"
+                         data-name="Cevizli Midye Baklava" data-desc="1 kg. Midye şeklinde cevizli özel baklava." data-price="₺576" data-price-old="₺720" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/cevizli_midye.png"
+                                 alt="Cevizli Midye Baklava 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🥮</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Midye Baklava</h4>
+                            <p class="card-desc">1 kg. Midye şeklinde cevizli özel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺576</span>
+                                    <span class="card-price-old">₺720</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="300"
+                         data-name="Cevizli Soğuk Baklava" data-desc="1 kg. Soğuk servis edilen cevizli özel baklava." data-price="₺632" data-price-old="₺790" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/soguk_baklava.png"
+                                 alt="Cevizli Soğuk Baklava 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>❄️</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cevizli Soğuk Baklava</h4>
+                            <p class="card-desc">1 kg. Soğuk servis edilen cevizli özel baklava.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺632</span>
+                                    <span class="card-price-old">₺790</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="350"
+                         data-name="Tulumba Tatlısı" data-desc="1 kg. Şerbetli geleneksel Türk tulumba tatlısı." data-price="₺280" data-price-old="₺350" data-badge="" data-tag="1 kg">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/tulumba_tatlisi.png"
+                                 alt="Tulumba Tatlısı 1kg" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🍩</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Tulumba Tatlısı</h4>
+                            <p class="card-desc">1 kg. Şerbetli geleneksel Türk tulumba tatlısı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺280</span>
+                                    <span class="card-price-old">₺350</span>
+                                </div>
+                                <span class="card-tag">1 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════ YAŞ PASTALAR ══════════════ -->
+            <div class="menu-category" id="cat-pastalar" role="tabpanel">
+                <div class="category-hero animate-on-scroll">
+                    <div class="category-hero-img-wrapper">
+                        <img src="images/karekod3/004_4-magpng-Yaş-Pasta-Kategorisi-Hero-Görseli-Prompt- (1).jpg" alt="Yaş Pastalar"
+                             class="category-hero-img"
+                             onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0a1a,#1a1a2d)'">
+                    </div>
+                    <div class="category-hero-content">
+                        <h3 class="category-hero-title">Yaş Pastalar</h3>
+                        <p class="category-hero-desc">4 kişilikten 15 kişiliğe kadar özel boyutlarda çikolatalı yaş pasta siparişi.</p>
+                    </div>
+                </div>
+                <div class="menu-grid">
+
+                    <div class="menu-card animate-on-scroll pasta-card" data-delay="0"
+                         data-name="Çikolatalı Yaş Pasta" data-desc="4-6 kişilik. Özel çikolatalı kremalı pasta." data-price="₺384" data-price-old="₺480" data-badge="" data-tag="4–6 Kişi">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/025_25-Çikolatalı-Yaş-Pasta-4-6-7-8-10-12-13-15-kişili (1).jpg"
+                                 alt="Çikolatalı Yaş Pasta 4-6 Kişi" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Yaş Pasta</h4>
+                            <p class="card-desc">4-6 kişilik. Özel çikolatalı kremalı pasta.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺384</span>
+                                    <span class="card-price-old">₺480</span>
+                                </div>
+                                <span class="card-tag">4–6 Kişi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll pasta-card" data-delay="100"
+                         data-name="Çikolatalı Yaş Pasta" data-desc="7-8 kişilik. Özel çikolatalı kremalı pasta." data-price="₺440" data-price-old="₺550" data-badge="" data-tag="7–8 Kişi">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/025_25-Çikolatalı-Yaş-Pasta-4-6-7-8-10-12-13-15-kişili.jpg"
+                                 alt="Çikolatalı Yaş Pasta 7-8 Kişi" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Yaş Pasta</h4>
+                            <p class="card-desc">7-8 kişilik. Özel çikolatalı kremalı pasta.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺440</span>
+                                    <span class="card-price-old">₺550</span>
+                                </div>
+                                <span class="card-tag">7–8 Kişi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll pasta-card" data-delay="200"
+                         data-name="Çikolatalı Yaş Pasta" data-desc="10-12 kişilik. Özel çikolatalı kremalı pasta." data-price="₺496" data-price-old="₺620" data-badge="Popüler" data-tag="10–12 Kişi">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/025_25-Çikolatalı-Yaş-Pasta-4-6-7-8-10-12-13-15-kişili (1).jpg"
+                                 alt="Çikolatalı Yaş Pasta 10-12 Kişi" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-badge bestseller">Popüler</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Yaş Pasta</h4>
+                            <p class="card-desc">10-12 kişilik. Özel çikolatalı kremalı pasta.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺496</span>
+                                    <span class="card-price-old">₺620</span>
+                                </div>
+                                <span class="card-tag">10–12 Kişi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll pasta-card" data-delay="300"
+                         data-name="Çikolatalı Yaş Pasta" data-desc="13-15 kişilik. Özel çikolatalı kremalı pasta." data-price="₺560" data-price-old="₺700" data-badge="" data-tag="13–15 Kişi">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/025_25-Çikolatalı-Yaş-Pasta-4-6-7-8-10-12-13-15-kişili.jpg"
+                                 alt="Çikolatalı Yaş Pasta 13-15 Kişi" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'>🎂</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Çikolatalı Yaş Pasta</h4>
+                            <p class="card-desc">13-15 kişilik. Özel çikolatalı kremalı pasta.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺560</span>
+                                    <span class="card-price-old">₺700</span>
+                                </div>
+                                <span class="card-tag premium">13–15 Kişi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pasta info box -->
+                <div class="info-box animate-on-scroll">
+                    <div class="info-box-icon">🎂</div>
+                    <div class="info-box-text">
+                        <strong>Özel Sipariş</strong>
+                        <p>Yaş pasta siparişleriniz için Yemeksepeti üzerinden sipariş verebilir veya doğrudan ulaşabilirsiniz.</p>
+                    </div>
+                    <a href="https://www.yemeksepeti.com/restaurant/t4dx/tatli-duragi-t4dx" target="_blank" rel="noopener" class="info-box-btn">
+                        Sipariş Ver
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ══════════════ İÇECEKLER ══════════════ -->
+            <div class="menu-category" id="cat-icecekler" role="tabpanel">
+                <div class="category-hero animate-on-scroll">
+                    <div class="category-hero-img-wrapper">
+                        <img src="images/karekod3/005_5-coffeepng-İçecekler-Kategorisi-Hero-Görseli-Prom (1).jpg" alt="İçecekler"
+                             class="category-hero-img"
+                             onerror="this.parentElement.style.background='linear-gradient(135deg,#0a1a0a,#0a1a2d)'">
+                    </div>
+                    <div class="category-hero-content">
+                        <h3 class="category-hero-title">İçecekler</h3>
+                        <p class="category-hero-desc">Kutu içecekler, enerji içecekleri ve meyve suları ile tatlının yanında ferahlatıcı bir seçenek.</p>
+                    </div>
+                </div>
+                <div class="menu-grid">
+
+                    <div class="menu-card animate-on-scroll" data-delay="0"
+                         data-name="Fanta" data-desc="33 cl. Kutu içecek." data-price="₺52" data-price-old="₺65" data-badge="" data-tag="33 cl">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/026_26-Fanta-İçecekler-emoji-placeholder-Prompt-A-cold (1).jpg"
+                                 alt="Fanta" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#e8521a,#ff7a45)\'>🥤</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fanta</h4>
+                            <p class="card-desc">33 cl. Kutu içecek.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺52</span>
+                                    <span class="card-price-old">₺65</span>
+                                </div>
+                                <span class="card-tag">33 cl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="50"
+                         data-name="Sprite" data-desc="33 cl. Kutu içecek." data-price="₺52" data-price-old="₺65" data-badge="" data-tag="33 cl">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/027_27-Sprite-İçecekler-emoji-placeholder-Prompt-A-col (1).jpg"
+                                 alt="Sprite" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#1a7a1a,#45cc45)\'>🥤</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Sprite</h4>
+                            <p class="card-desc">33 cl. Kutu içecek.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺52</span>
+                                    <span class="card-price-old">₺65</span>
+                                </div>
+                                <span class="card-tag">33 cl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="100"
+                         data-name="Fuse Tea" data-desc="33 cl. Kutu meyve çayı." data-price="₺52" data-price-old="₺65" data-badge="" data-tag="33 cl">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/028_28-Fuse-Tea-İçecekler-emoji-placeholder-Prompt-A-c (1).jpg"
+                                 alt="Fuse Tea" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#c87a1a,#e8a832)\'>🫖</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Fuse Tea</h4>
+                            <p class="card-desc">33 cl. Kutu meyve çayı.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺52</span>
+                                    <span class="card-price-old">₺65</span>
+                                </div>
+                                <span class="card-tag">33 cl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="150"
+                         data-name="Red Bull" data-desc="25 cl. Enerji içeceği. 18 yaş ve üzeri için." data-price="₺60" data-price-old="₺75" data-badge="18+" data-tag="25 cl">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/029_29-Red-Bull-İçecekler-emoji-placeholder-Prompt-A-c (1).jpg"
+                                 alt="Red Bull" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#1a1a8a,#3232cc)\'>⚡</div>'">
+                        </div>
+                        <div class="card-badge new">18+</div>
+                        <div class="card-content">
+                            <h4 class="card-title">Red Bull</h4>
+                            <p class="card-desc">25 cl. Enerji içeceği. 18 yaş ve üzeri için.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺60</span>
+                                    <span class="card-price-old">₺75</span>
+                                </div>
+                                <span class="card-tag">25 cl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="200"
+                         data-name="Meyveli Soda" data-desc="20 cl. Cam şişe meyveli soda." data-price="₺32" data-price-old="₺40" data-badge="" data-tag="20 cl">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/030_30-Meyveli-Soda-İçecekler-emoji-placeholder-Prompt (1).jpg"
+                                 alt="Meyveli Soda" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#1a6a8a,#32aacc)\'>💧</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Meyveli Soda</h4>
+                            <p class="card-desc">20 cl. Cam şişe meyveli soda.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺32</span>
+                                    <span class="card-price-old">₺40</span>
+                                </div>
+                                <span class="card-tag">20 cl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-card animate-on-scroll" data-delay="250"
+                         data-name="Cappy" data-desc="1 litre. Karton kutu meyve suyu." data-price="₺60" data-price-old="₺75" data-badge="" data-tag="1 Lt">
+                        <div class="card-img-wrapper">
+                            <img src="images/karekod3/031_31-Cappy-İçecekler-emoji-placeholder-Prompt-A-cart.jpg"
+                                 alt="Cappy" class="card-img" loading="lazy"
+                                 onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\' style=\'background:linear-gradient(135deg,#8a3a1a,#cc5a32)\'>🧃</div>'">
+                        </div>
+                        <div class="card-content">
+                            <h4 class="card-title">Cappy</h4>
+                            <p class="card-desc">1 litre. Karton kutu meyve suyu.</p>
+                            <div class="card-footer">
+                                <div class="price-group">
+                                    <span class="card-price">₺60</span>
+                                    <span class="card-price-old">₺75</span>
+                                </div>
+                                <span class="card-tag">1 Lt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         INFO SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="info-section">
+        <div class="info-container">
+            <div class="glass-card animate-on-scroll" data-delay="0">
+                <div class="info-icon">📍</div>
+                <h3 class="info-title">Konum</h3>
+                <p class="info-text">Elazığ Merkez<br>Yemeksepeti ile sipariş verin, kapınıza gelsin.</p>
+            </div>
+            <div class="glass-card animate-on-scroll" data-delay="100">
+                <div class="info-icon">🚀</div>
+                <h3 class="info-title">Express Teslimat</h3>
+                <p class="info-text">Hızlı ve güvenli teslimat. İlk siparişinizde ücretsiz teslimat fırsatı.</p>
+            </div>
+            <div class="glass-card animate-on-scroll" data-delay="200">
+                <div class="info-icon">🏷️</div>
+                <h3 class="info-title">%20 İndirim</h3>
+                <p class="info-text">Yemeksepeti uygulamasından sipariş verdiğinizde tüm ürünlerde %20 indirim.</p>
+            </div>
+            <div class="glass-card animate-on-scroll" data-delay="300">
+                <div class="info-icon">🎂</div>
+                <h3 class="info-title">Özel Sipariş</h3>
+                <p class="info-text">Doğum günü, nişan ve özel günleriniz için yaş pasta siparişi alınır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">🍮</span>
+                <span class="footer-name">Tatlı Durağı</span>
+            </div>
+            <p class="footer-tagline">Elazığ'ın Tatlı Durağı · Pastane &amp; Fırın</p>
+            <div class="footer-platforms">
+                <a href="https://www.yemeksepeti.com/restaurant/t4dx/tatli-duragi-t4dx"
+                   target="_blank" rel="noopener" class="platform-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    Yemeksepeti
+                </a>
+                <a href="qr.html" class="platform-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    QR Kod
+                </a>
+            </div>
+            <p class="footer-copy">© 2025 Tatlı Durağı · Dijital Menü</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Yukarı çık" title="Yukarı">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
